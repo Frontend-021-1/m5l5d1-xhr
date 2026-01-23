@@ -13,6 +13,11 @@ btn.addEventListener('click', () => {
   const client = new XMLHttpRequest();
   resultContainer.innerHTML = '';
 
+  // Al momento de empezar la carga, generamos un mensaje de espera
+  // con el componente "spinner" de Bootstrap para dar feedback al usuario
+  // Tambien se desactiva el botón para que no haga múltiples peticiones
+  btn.disabled = true;
+
   resultContainer.innerHTML = `
     <div class="d-flex align-items-center">
       <strong role="status">Cargando...</strong>
@@ -51,6 +56,7 @@ btn.addEventListener('click', () => {
         `;
         resultContainer.innerHTML += card;
       });
+      btn.disabled = false;
     } else {
       // Si el status NO ES 200, manejamos el error
       console.error('Hubo un error al contactar al servidor');
@@ -59,5 +65,7 @@ btn.addEventListener('click', () => {
 
   // 1.5 Enviar la petición
   // OJO: sin esta línea, la configuración anterior no sirve de nada
-  client.send();
+  setTimeout(() => {
+    client.send();
+  }, 2000);
 });
